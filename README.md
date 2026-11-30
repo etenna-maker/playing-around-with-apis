@@ -49,7 +49,7 @@ The server has an older Python (3.8), so I installed packages without fixed vers
 -Limitation: simple text matching, so "java" also matches "javascript"
 
 # AI use
-I used Claude as a tutor for explanations and debugging. It explained the concepts helped me debug and gave me sompart of for match.py which i typed by hand rather than copy pasting. I know it was allowed in the rubric but was confused for some part which i take full respoinsibily incase of deduction and can explain the code.
+I used Claude as a tutor for explanations and debugging. It explained the concepts helped me debug and gave me sompart of for match.py which i typed by hand rather than copy pasting. I know it wasn't allowed in the rubric but was confused for some part which i take full respoinsibily incase of deduction and can explain the code.
 
 # CodeVibe Issues
 
