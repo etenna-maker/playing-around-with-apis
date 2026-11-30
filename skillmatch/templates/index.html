@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lan="en">
+    <head>
+        <meta charset="UTF-8"
+        <title>SkillMatch Jobs</title>
+        <style>
+            body { font-family: Arial, sans-serif; max-width: 800px; margin:auto; padding:20px; }
+            .job { border:1px solid #ddd; padding: 12px; margin: 10px 0; border-radius: 6px; }
+            .error { color: red; }
+            button { background: #1a73e8; color: white; padding: 10px 20 px; border:none; }
+        </style>
+    </head>
+    <body>
+        <h1> SkillMatch Jobs </h1>
+        <p> Find jobs and see how weel your skills match each one </p>
+    
+        <form method="Get" action="/">
+            <p> Job title: <input type="text" name="job_title" value="{{ job_title }}"></p>
+            <p> Your skills (comma separted): <input type="text" name="skills" value="{{ skills }}"></p>
+            <p>
+                <input type="checkbox" name="remote" {% if remote %}checked{% endif%}> Remote only
+                <input type="checkbox" name="full_time" {% if full_time %}checked{% endif %}> Full-time only
+            </p>
+            <p> Sort by:
+            <select name="sort">
+                <option value="match">Best match</option>
+                <option value="newest" {% if sort_by == "newest" %} selected{% endif %}>Newest</option>
+            </select>
+        </p>
+        <p> Minum match:
+            <select name="min_score">
+                <option value="0">0%</option>
+                <option value ="50" {% if min_score == 50 %}selected{%endif %} >50% </option>
+                <option value="75" {% if min_score == 75 %}selected{% endif %}> 75%</option>
+                </select>
+            </p>
+            <button type="submit"> Find jobs</button>
+        </form>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    {% if top_missing %}
+    <p><b> Skill to learn next:</b> {{ top_missing }} (missing in {{ top_missing_count }} jobs)</p>
+    {% endif%}
+
+    {% for job in results %}
+    <div class="job">
+        <h3>{{ job.score }}% match - {{ job.title }}</h3>
+        <p> {{ job.company }} | {{ job.location }} |{{ job.job_type }} </p>
+        <p> You have: {{ job.matched | join(",") }}</p>
+        <p> You're missing: {{ job.missing | join(",") }} </p>
+        <a href="{{ job.link}}" target="_blank"> Apply </a>
+    </div>
+    {% endfor %}
+</body>
+</html>
