@@ -1,14 +1,23 @@
 import os
 import requests
+import time
 from dotenv import load_dotenv
 
 load_dotenv()                               # To load the secret key from the .env file
 API_KEY = os.getenv("RAPIDAPI_KEY")
 
 URL = "https://jsearch.p.rapidapi.com/search-v2"
+CACHE = {}           #The saved search results
+CACHE_SECONDS = 600. # It will keep them for 10 miuntes
 
 def search_jobs(job_title, remote=False, full_time=False):
     """ Ask the Jsearch API for jobs and return them as a list."""
+    key = (job_title.lower(), remote, full_time)
+    if key in CACHE:
+        saved_time, saved_jobs= CACHE[key]
+        if time.time() - saved_time <  CACHE_SECONDS:
+            return saved_jobs
+
     if not API_KEY:
         raise Exception("API key is missing. Add RAPIDAPI_KEY to the .env file.")
     headers = {
@@ -42,7 +51,10 @@ def search_jobs(job_title, remote=False, full_time=False):
 
     data = response.json()
     # .get() with defaults so a strange reply gives an empty list instead of a crash
-    return data.get("data",{}).get("jobs", [])
+    jobs = data.get("data",{}).get("jobs", [])
+    CACHE[key] = (time.time(), jobs)
+    return jobs
+
     
     
     
