@@ -3,7 +3,7 @@
 SkillMatch is a web app that helps job seekers find developer jobs and see how well their skills fit with the lisiing. The user enters a job title and a list of their skills, Then, the app searches live job listings through the JSearch API. Each job gets a match score based on how many of its required skills with what the user has. The user can filter for remote or full-time jobs and set a minimum match score and the app shows the skills that come up most often in jobs they don't match yet, so they know what to learn next. I built it as I  am student starting to look at internships and  it's hard to tell which jobs are realistic for me and which skills I'm missing to be able to get the oppurtunity.
 
 *Live site:* http://16.60.29.131
-*Demo video:* [YouTube link]
+*Demo video:* (https://youtu.be/sn_KtAdeLV4)
 *Repository:* https://github.com/etenna-maker/playing-around-with-apis
 
 # How It Works
