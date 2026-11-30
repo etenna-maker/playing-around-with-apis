@@ -60,4 +60,5 @@ I used Claude as a tutor for explanations and debugging. It explained the concep
 -ENOENT error: The developer console (Cmd + Option + I) showed [CodePause:ai] Failed to save persisted baselines – ENOENT: no such file or directory, open '.../playing-around-with-apis/.vscode/codepause-baselines.json'. ENOENT means "file or folder not found": the .vscode folder didn't exist, so CodeVibe couldn't save its tracking record. Creating it (mkdir -p .vscode) fixed the saving going forward, but the earlier score didn't change.
 -Dashboard refresh loop:** The console also showed repeated [DashboardProvider] Possible infinite refresh loop detected` errors.
 -End date: I set the end date to Nov 29, the deadline at the time. The submission was later moved because Canvas was locked for our cohort, so some work happened after the recorded end date.
+-After exporting the AI% may rise beacause Codevibe counts its own report file as new code
 
